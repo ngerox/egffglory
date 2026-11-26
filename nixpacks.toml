@@ -1,0 +1,15 @@
+# Build environment setup
+[phases.setup]
+# unzip install karega taaki zip extract ho sake
+nixPkgs = ["unzip", "python311", "python311Packages.pip"]
+
+[phases.install]
+# Ye command zip extract karegi, aur agar requirements.txt mila toh install karegi, nahi mila toh error nahi degi
+cmds = [
+  "unzip -o eg.zip -d extracted",
+  "if [ -f extracted/requirements.txt ]; then pip install -r extracted/requirements.txt; else echo 'No requirements.txt found, skipping.'; fi"
+]
+
+[start]
+# Extracted folder me jayega aur main.py run karega
+cmd = "cd extracted && python main.py"
